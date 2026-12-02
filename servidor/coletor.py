@@ -1,12 +1,16 @@
-"""Coletor: assina os dados do ESP32 no broker, valida e registra cada mensagem."""
+"""Coletor: assina os dados do ESP32 no broker, valida e grava no MySQL."""
 
 import json
 import logging
 import os
+from datetime import datetime
 from pathlib import Path
 
 import paho.mqtt.client as mqtt
 from dotenv import load_dotenv
+from mysql.connector import Error as ErroBanco
+
+from db import Banco
 
 PASTA = Path(__file__).parent
 load_dotenv(PASTA / ".env")
@@ -40,6 +44,8 @@ logging.basicConfig(
     ],
 )
 log = logging.getLogger("coletor")
+
+banco = Banco()
 
 
 class MensagemInvalida(Exception):
@@ -104,6 +110,8 @@ def ao_desconectar(client, userdata, flags, reason_code, properties):
 
 
 def ao_receber(client, userdata, msg):
+    recebido_em = datetime.now()  # horário de chegada, no fuso da VM
+
     if msg.topic == TOPICO_STATUS:
         log.info("STATUS do ESP32: %s", msg.payload.decode(errors="replace"))
         return
@@ -114,14 +122,22 @@ def ao_receber(client, userdata, msg):
         log.warning("DESCARTADA (%s): %s", motivo, msg.payload[:200])
         return
 
+    try:
+        linhas = banco.gravar_leituras(
+            dados["dispositivo"], dados["projeto"], dados["leituras"], recebido_em)
+    except ErroBanco as erro:
+        log.error("ACEITA, mas FALHOU ao gravar no banco: %s", erro)
+        return
+
     leituras = ", ".join(f"{g}={v}" for g, v in dados["leituras"].items())
-    log.info("ACEITA de %s: %s", dados["dispositivo"], leituras)
-    # Semana 3: aqui o coletor vai gravar as leituras no MySQL
+    log.info("GRAVADA de %s (%d linhas): %s", dados["dispositivo"], linhas, leituras)
 
 
 def main():
     if not MQTT_USUARIO or not MQTT_SENHA:
         raise SystemExit("Defina MQTT_USUARIO e MQTT_SENHA no arquivo .env")
+    if not os.getenv("DB_USUARIO") or not os.getenv("DB_SENHA"):
+        raise SystemExit("Defina DB_USUARIO e DB_SENHA no arquivo .env")
 
     client = mqtt.Client(
         callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
