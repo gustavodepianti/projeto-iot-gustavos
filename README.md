@@ -24,7 +24,7 @@ Broker (porta 1883) e Grafana (3000) rodam em Docker; coletor, MySQL (3306) e AP
 | R2 | Calibração seco/molhado → `solo_pct` relativo | ✅
 | R3 | Publica a cada 60 s; reconecta sozinho; status com Last Will | ✅ |
 | R4 | Broker em container, sem anônimo, senhas com hash e ACL | ⏳ |
-| R5 | Coletor valida e grava as grandezas | ⏳ |
+| R5 | Coletor valida e grava as grandezas | ✅ |
 | R6 | API com os 4 endpoints padrão + `/secagem` | ⏳ |
 | R7 | Grafana com medidor e faixas, gráfico de 24 h e "secando" | ⏳ |
 | R8 | Plano de testes, incluindo um ciclo real de rega e secagem | ⏳ |
