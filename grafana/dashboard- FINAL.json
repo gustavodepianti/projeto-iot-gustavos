@@ -3,7 +3,7 @@
   "kind": "Dashboard",
   "metadata": {
     "name": "adq2222",
-    "generation": 7,
+    "generation": 11,
     "creationTimestamp": "2026-12-03T19:37:40Z",
     "labels": {},
     "annotations": {}
@@ -37,7 +37,7 @@
         "kind": "Panel",
         "spec": {
           "id": 1,
-          "title": "New panel",
+          "title": "Umidade do solo (A e B)",
           "description": "",
           "links": [],
           "data": {
@@ -141,8 +141,8 @@
             "version": "13.2.3",
             "spec": {
               "options": {
-                "barShape": "flat",
-                "barWidthFactor": 0.3,
+                "barShape": "rounded",
+                "barWidthFactor": 0.35,
                 "effects": {
                   "barGlow": false,
                   "centerGlow": false,
@@ -160,7 +160,7 @@
                 "segmentCount": 1,
                 "segmentSpacing": 0.3,
                 "shape": "gauge",
-                "showThresholdLabels": false,
+                "showThresholdLabels": true,
                 "showThresholdMarkers": true,
                 "sizing": "auto",
                 "sparkline": false,
@@ -189,7 +189,7 @@
                     ]
                   },
                   "color": {
-                    "mode": "palette-classic"
+                    "mode": "thresholds"
                   }
                 },
                 "overrides": []
@@ -618,6 +618,7 @@
             "spec": {
               "options": {
                 "cellHeight": "sm",
+                "enablePagination": false,
                 "showHeader": true
               },
               "fieldConfig": {
@@ -643,10 +644,14 @@
                     "cellOptions": {
                       "type": "auto"
                     },
+                    "filterable": false,
                     "footer": {
                       "reducers": []
                     },
-                    "inspect": false
+                    "inspect": false,
+                    "width": 140,
+                    "wrapHeaderText": false,
+                    "wrapText": false
                   }
                 },
                 "overrides": []
@@ -981,7 +986,7 @@
       "timezone": "browser",
       "from": "now-24h",
       "to": "now",
-      "autoRefresh": "auto",
+      "autoRefresh": "5s",
       "autoRefreshIntervals": [
         "5s",
         "10s",
@@ -998,38 +1003,7 @@
       "fiscalYearStartMonth": 0
     },
     "title": "Monitor de umidade do solo",
-    "variables": [
-      {
-        "kind": "QueryVariable",
-        "spec": {
-          "name": "query0",
-          "current": {
-            "text": "",
-            "value": ""
-          },
-          "hide": "dontHide",
-          "refresh": "onDashboardLoad",
-          "skipUrlSync": false,
-          "query": {
-            "kind": "DataQuery",
-            "group": "yesoreyeram-infinity-datasource",
-            "version": "v0",
-            "spec": {},
-            "labels": {
-              "grafana.app/export-label": "yesoreyeram-infinity-datasource-1",
-              "grafana.app/export-datasource-name": "API solo"
-            }
-          },
-          "regex": "",
-          "regexApplyTo": "value",
-          "sort": "disabled",
-          "options": [],
-          "multi": false,
-          "includeAll": false,
-          "allowCustomValue": true
-        }
-      }
-    ],
+    "variables": [],
     "preferences": {
       "layout": {
         "kind": "GridLayout",
