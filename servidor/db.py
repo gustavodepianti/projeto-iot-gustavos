@@ -75,3 +75,19 @@ class Banco:
         finally:
             cursor.close()
         return len(linhas)
+
+            def consultar(self, sql: str, parametros: tuple = ()) -> list[dict]:
+        """Executa um SELECT numa conexão própria e devolve as linhas como dicionários.
+
+        Usado pela API: cada requisição abre e fecha a sua conexão, o que é
+        seguro quando várias requisições chegam ao mesmo tempo.
+        """
+        conexao = mysql.connector.connect(**self.config)
+        try:
+            cursor = conexao.cursor(dictionary=True)
+            cursor.execute(sql, parametros)
+            linhas = cursor.fetchall()
+            cursor.close()
+            return linhas
+        finally:
+            conexao.close()
