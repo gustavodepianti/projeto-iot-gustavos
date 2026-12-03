@@ -144,9 +144,9 @@ Credenciais reais (`secrets.h`, `.env`, `broker/passwd`) ficam fora do Git, com 
 
 ## Marcos
 
-- [ ] **M1:** ESP publica a cada 60 s, calibrado, com Last Will
-- [ ] **M2:** broker protegido em container; coletor aceita e descarta corretamente
-- [ ] **M3:** leituras gravadas e consulta de secagem com dados reais
+- [✅] **M1:** ESP publica a cada 60 s, calibrado, com Last Will
+- [✅] **M2:** broker protegido em container; coletor aceita e descarta corretamente
+- [✅] **M3:** leituras gravadas e consulta de secagem com dados reais
 - [ ] **M4:** quatro endpoints e `/secagem` pela rede
 - [ ] **M5:** Grafana com medidor, faixas, gráfico e "secando"
 - [ ] **M6:** ciclo de secagem documentado, README completo e apresentação
