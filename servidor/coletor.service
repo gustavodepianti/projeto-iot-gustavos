@@ -1,0 +1,14 @@
+[Unit]
+Description=API REST do projeto IoT (umidade do solo)
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+User=gustavo-silveira
+WorkingDirectory=/home/gustavo-silveira/projeto-iot-gustavos/servidor
+ExecStart=/home/gustavo-silveira/projeto-iot-gustavos/servidor/.venv/bin/uvicorn api:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
