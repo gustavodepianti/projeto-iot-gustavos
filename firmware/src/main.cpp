@@ -15,9 +15,9 @@ const unsigned long TEMPO_ESTABILIZAR_MS = 20;
 const unsigned long INTERVALO_LEITURA_MS = 60000;
 
 // ---------- Calibração (valores brutos) ----------
-const int CAL_A_SECO = 4095;
+const int CAL_A_SECO = 3970;
 const int CAL_A_MOLHADO = 1410; 
-const int CAL_B_SECO = 4095;
+const int CAL_B_SECO = 3920;
 const int CAL_B_MOLHADO = 1380;
 
 // ---------- Wi-Fi ----------

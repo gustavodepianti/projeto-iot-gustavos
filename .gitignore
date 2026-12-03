@@ -24,3 +24,7 @@ servidor/.env
 servidor/.venv/
 servidor/*.log
 __pycache__/
+
+# Grafana: senha do admin e dados do container
+grafana/.env
+grafana/data/ 
