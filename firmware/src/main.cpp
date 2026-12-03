@@ -12,12 +12,11 @@ const int PINO_ALIMENTACAO = 23;
 // ---------- Parâmetros da leitura ----------
 const int NUM_AMOSTRAS = 20;
 const unsigned long TEMPO_ESTABILIZAR_MS = 20;
-const unsigned long INTERVALO_LEITURA_MS = 60000;  // 60 s, como pede o projeto
+const unsigned long INTERVALO_LEITURA_MS = 60000;
 
 // ---------- Calibração (valores brutos) ----------
-// Medida em 16/11/2026. Seco provisório: confirmar com terra seca.
 const int CAL_A_SECO = 4095;
-const int CAL_A_MOLHADO = 1410;   // <-- mantenha o valor que você mediu
+const int CAL_A_MOLHADO = 1410; 
 const int CAL_B_SECO = 4095;
 const int CAL_B_MOLHADO = 1380;
 

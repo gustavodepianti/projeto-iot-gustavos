@@ -1,4 +1,4 @@
-"""Acesso ao banco MySQL (usado pelo coletor e, na semana 4, pela API)."""
+"""Acesso ao banco MySQL (usado pelo coletor e pela API)."""
 
 import os
 from datetime import datetime
@@ -76,7 +76,7 @@ class Banco:
             cursor.close()
         return len(linhas)
 
-            def consultar(self, sql: str, parametros: tuple = ()) -> list[dict]:
+    def consultar(self, sql: str, parametros: tuple = ()) -> list[dict]:
         """Executa um SELECT numa conexão própria e devolve as linhas como dicionários.
 
         Usado pela API: cada requisição abre e fecha a sua conexão, o que é
